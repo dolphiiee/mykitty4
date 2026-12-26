@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>all the things i found attractive about you</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: rgb(136, 158, 109);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 30px 0;
+}
+
+/* Page heading */
+.page-title {
+  text-align: center;
+  margin: 0 15px 35px;
+  font-size: 32px;
+}
+
+/* Carousel area */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+
+/* Card stage */
+.carousel {
+  position: relative;
+  width: 300px;
+  height: 230px;
+  transform-style: preserve-3d;
+}
+
+/* Individual cards */
+.card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  background: #cf99eb;
+  color: #171717;
+  border: 2px solid #dc93d6;
+  border-radius: 16px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease,
+    opacity 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  will-change: transform, opacity, filter;
+}
+
+/* Card title */
+.card h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* Card description */
+.card p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  color: #444;
+}
+
+/* Active card */
+.card.active {
+  border-color: rgb(241, 112, 224);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Previous and Next buttons */
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.nav-btn {
+  background: #292929;
+  color: rgb(248, 88, 221);
+  border: 1px solid #666;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: #444;
+}
+
+.nav-btn:active {
+  transform: scale(0.96);
+}
+
+.nav-btn:focus-visible,
+#carouselSlider:focus-visible {
+  outline: 2px solid rgb(240, 120, 240);
+  outline-offset: 4px;
+}
+
+/* Bottom slider */
+.slider-container {
+  width: min(400px, 75vw);
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#carouselSlider {
+  width: 100%;
+  cursor: pointer;
+  accent-color: rgb(220, 93, 208);
+}
+
+#cardCounter {
+  font-size: 14px;
+  color: #bbb;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 25px;
+  }
+
+  .carousel {
+    width: 240px;
+    height: 210px;
+  }
+
+  .carousel-container {
+    height: 290px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card h1 {
+    font-size: 23px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .nav-btn {
+    padding: 10px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .nav-btn {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="page-title">all the things i found attractive about you</h1>
+
+<div class="carousel-container">
+  <div class="carousel" id="carousel">
+
+    <div class="card">
+      <h1>1</h1>
+      <p>you are nice, you are nice to people</p>
+    </div>
+
+    <div class="card">
+      <h1>2</h1>
+      <p>You are kind, you are genuine caring person </p>
+    </div>
+
+    <div class="card">
+      <h1>3</h1>
+      <p>You have patience, and also patient person</p>
+    </div>
+
+    <div class="card">
+      <h1>4</h1>
+      <p>You don't scold, even when deserved </p>
+    </div>
+
+    <div class="card">
+      <h1>5</h1>
+      <p>You have a pretty smile, fake wali nhi genuine wali</p>
+    </div>
+
+    <div class="card">
+      <h1>6</h1>
+      <p>You have starry eyes, yes your eyes sparkles when you laugh or smile</p>
+    </div>
+
+    <div class="card">
+      <h1>7</h1>
+      <p>You have a goofy personality, combo pack of all stupidity and weirdness </p>
+    </div>
+
+    <div class="card">
+      <h1>8</h1>
+      <p>You have a good humour, brainrot humour bhi hai weirdo</p>
+    </div>
+
+    <div class="card">
+      <h1>9</h1>
+      <p>you are so polite, no liesss</p>
+    </div>
+
+    <div class="card">
+      <h1>10</h1>
+      <p>you are a gentle person, can't agree more tho </p>
+    </div>
+   
+    <div class="card">
+      <h1>11</h1>
+      <p> you listens, so rare and good trait.</p>
+    </div>
+
+    <div class="card">
+      <h1>12</h1>
+      <p>you are street smart, sab pata hai ek ek chiz</p>
+    </div>
+
+    <div class="card">
+      <h1>13</h1>
+      <p>you are intelligent, kuch bhi puch sakte hai good answer mostly intelligent answers</p>
+    </div>
+
+    <div class="card">
+      <h1>14</h1>
+      <p>you have a soft voice both normal bhi aur singing bhi</p>
+    </div>
+
+    <div class="card">
+      <h1>15</h1>
+      <p> you sing too perfect, ek dam mastt</p>
+    </div>
+
+    <div class="card">
+      <h1>16</h1>
+      <p>you are respectful, saluteeee </p>
+    </div>
+
+    <div class="card">
+      <h1>17</h1>
+      <p>you are little funny, good jokes sometimes </p>
+    </div>
+
+    <div class="card">
+      <h1>18</h1>
+      <p> you are good to people, satya hai yeh baat</p>
+    </div>
+
+    <div class="card">
+      <h1>19</h1>
+      <p>you are calm, control control nana patekar </p>
+    </div>
+
+    <div class="card">
+      <h1>20</h1>
+      <p>you are a little dumb, yes it's trueeee</p>
+    </div>
+
+    <div class="card">
+      <h1>21</h1>
+      <p> you are a pro gamerr, koi sa bhi khila lo</p>
+    </div>
+
+    <div class="card">
+      <h1>22</h1>
+      <p>you have a good music taste, arijit singh number one fan sirrr </p>
+    </div>
+
+    <div class="card">
+      <h1>23</h1>
+      <p>you are weird in your own ways</p>
+    </div>
+
+    <div class="card">
+      <h1>24</h1>
+      <p>you are a soft spoken person literally </p>
+    </div>
+
+    <div class="card">
+      <h1>25</h1>
+      <p>you don't Judge people normally </p>
+    </div>
+
+    <div class="card">
+      <h1>26</h1>
+      <p>you don't care what people think much </p>
+    </div>
+
+    <div class="card">
+      <h1>27</h1>
+      <p>you are sweet, you are warm to people </p>
+    </div>
+
+    <div class="card">
+      <h1>28</h1>
+      <p>you remember random things, it surprises that you might have good memory </p>
+    </div>
+
+    <div class="card">
+      <h1>29</h1>
+      <p>you are considerate, you make people feel included so yeah</p>
+    </div>
+
+    <div class="card">
+      <h1>30</h1>
+      <p>you are a little stubborn, sounds responsible and careful towards yourself</p>
+    </div>
+
+    <div class="card">
+      <h1>31</h1>
+      <p>you are silly and awkward that is actually true</p>
+    </div>
+
+    <div class="card">
+      <h1>32</h1>
+      <p> you are someone who will never make someone feel leftout </p>
+    </div>
+
+    <div class="card">
+      <h1>33</h1>
+      <p>you carry a handkerchief, yes that not normal </p>
+    </div>
+
+    <div class="card">
+      <h1>34</h1>
+      <p>you are thoughtful, you seems to think alot tho</p>
+    </div>
+
+    <div class="card">
+      <h1>35</h1>
+      <p>you are a dedicated photographer, koi shak nahh no neber</p>
+    </div>
+
+    <div class="card">
+      <h1>36</h1>
+      <p>you are interesting, combination of multiple things so yeahh</p>
+    </div>
+
+    <div class="card">
+      <h1>37</h1>
+      <p>you are generous, as far as I know</p>
+    </div>
+
+    <div class="card">
+      <h1>38</h1>
+      <p>you are sympathetic, yes you are </p>
+    </div>
+
+    <div class="card">
+      <h1>39</h1>
+      <p> you are a little competitive!, so obvious</p>
+    </div>
+
+    <div class="card">
+      <h1>40</h1>
+      <p>you like to tease, bully ho bully </p>
+    </div>
+
+    <div class="card">
+      <h1>41</h1>
+      <p>you are not loud, you don't scream normally like some speakers</p>
+    </div>
+
+    <div class="card">
+      <h1>42</h1>
+      <p>you don't show-off, yup</p>
+    </div>
+
+    <div class="card">
+      <h1>43</h1>
+      <p> you are good at random things, game ho, dimaag lagane wala kuch bhi </p>
+    </div>
+
+    <div class="card">
+      <h1>44</h1>
+      <p>you talk nonsense sometimes but sometimes it does make sense </p>
+    </div>
+
+    <div class="card">
+      <h1>45</h1>
+      <p>you are a little shy, yes it's trueee</p>
+    </div>
+
+    <div class="card">
+      <h1>46</h1>
+      <p>you like animals, the biggest trait of good person </p>
+    </div>
+
+    <div class="card">
+      <h1>47</h1>
+      <p>you are so wise, knowledge infinity cross </p>
+    </div>
+
+    <div class="card">
+      <h1>48</h1>
+      <p>you are also humble, you are sly about things</p>
+    </div>
+
+    <div class="card">
+      <h1>49</h1>
+      <p> you are a reliable person too, yup I have seen the way you are, so i can guarantee infinity times</p>
+    </div>
+
+    <div class="card">
+      <h1>50</h1>
+      <p>you are good looking,.yeh main pehle bhi bahut baar bol chuki hu nebermind </p>
+    </div>
+
+    <div class="card">
+      <h1> 51</h1>
+      <p>you are so perfect, obviously duhhhh</p>
+    </div>
+  
+  </div>
+</div>
+
+<div class="navigation">
+  <button class="nav-btn" id="prevBtn" type="button">
+    ← Previous
+  </button>
+
+  <button class="nav-btn" id="nextBtn" type="button">
+    Next →
+  </button>
+</div>
+
+<div class="slider-container">
+  <input
+    type="range"
+    id="carouselSlider"
+    min="0"
+    max="50"
+    value="0"
+    step="1"
+    aria-label="Choose card"
+  >
+
+  <div id="cardCounter" aria-live="polite">Card 1 of 51</div>
+</div>
+
+<script>
+const carousel = document.getElementById("carousel");
+const cards = Array.from(carousel.querySelectorAll(".card"));
+const slider = document.getElementById("carouselSlider");
+const counter = document.getElementById("cardCounter");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let center = 0;
+
+const visibleRange = 3;
+const cardSpacing = 120;
+
+if (cards.length === 0) {
+  throw new Error("Add at least one .card inside the carousel.");
+}
+
+/* Configure slider for however many cards exist */
+slider.max = cards.length - 1;
+slider.value = center;
+
+function updateCarousel() {
+  cards.forEach((card, i) => {
+    const offset = i - center;
+    const distance = Math.abs(offset);
+    const isFront = offset === 0;
+    const isVisible = distance <= visibleRange;
+
+    card.classList.toggle("active", isFront);
+
+    card.style.visibility = isVisible ? "visible" : "hidden";
+    card.style.opacity = isVisible
+      ? String(1 - distance * 0.12)
+      : "0";
+
+    card.style.pointerEvents = isFront ? "auto" : "none";
+
+    card.style.transform = `
+      translateX(${offset * cardSpacing}px)
+      translateZ(${isFront ? 80 : -distance * 35}px)
+      rotateY(${offset * -8}deg)
+      scale(${1 - distance * 0.10})
+    `;
+
+    card.style.zIndex = 100 - distance;
+
+    /* Brightness follows the current front card */
+    card.style.filter = `brightness(${Math.max(
+      0.35,
+      1 - distance * 0.20
+    )})`;
+
+    card.style.borderColor = isFront ? "#ffffff" : "#555555";
+  });
+
+  slider.value = center;
+  counter.textContent = `Card ${center + 1} of ${cards.length}`;
+}
+
+/* Move forward by exactly one card */
+function next() {
+  center = (center + 1) % cards.length;
+  updateCarousel();
+}
+
+/* Move backward by exactly one card */
+function prev() {
+  center = (center - 1 + cards.length) % cards.length;
+  updateCarousel();
+}
+
+/* Navigation buttons */
+nextBtn.addEventListener("click", next);
+prevBtn.addEventListener("click", prev);
+
+/* Bottom slider */
+slider.addEventListener("input", () => {
+  center = Number(slider.value);
+  updateCarousel();
+});
+
+/* Keyboard navigation */
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
+    return;
+  }
+
+  /* Ignore held-key repeats to prevent skipping */
+  if (event.repeat) {
+    event.preventDefault();
+    return;
+  }
+
+  /* Keep arrow keys from scrolling the page */
+  event.preventDefault();
+
+  if (event.key === "ArrowRight") {
+    next();
+  } else {
+    prev();
+  }
+});
+
+updateCarousel();
+</script>
+
+</body>
+</html>
+

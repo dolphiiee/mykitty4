@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>all the things i found attractive about you</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: rgb(136, 158, 109);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 30px 0;
+}
+
+/* Page heading */
+.page-title {
+  text-align: center;
+  margin: 0 15px 35px;
+  font-size: 32px;
+}
+
+/* Carousel area */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+
+/* Card stage */
+.carousel {
+  position: relative;
+  width: 300px;
+  height: 230px;
+  transform-style: preserve-3d;
+}
+
+/* Individual cards */
+.card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  background: #cf99eb;
+  color: #171717;
+  border: 2px solid #dc93d6;
+  border-radius: 16px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease,
+    opacity 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  will-change: transform, opacity, filter;
+}
+
+/* Card title */
+.card h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* Card description */
+.card p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  color: #444;
+}
+
+/* Active card */
+.card.active {
+  border-color: rgb(241, 112, 224);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Previous and Next buttons */
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.nav-btn {
+  background: #292929;
+  color: rgb(248, 88, 221);
+  border: 1px solid #666;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: #444;
+}
+
+.nav-btn:active {
+  transform: scale(0.96);
+}
+
+.nav-btn:focus-visible,
+#carouselSlider:focus-visible {
+  outline: 2px solid rgb(240, 120, 240);
+  outline-offset: 4px;
+}
+
+/* Bottom slider */
+.slider-container {
+  width: min(400px, 75vw);
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#carouselSlider {
+  width: 100%;
+  cursor: pointer;
+  accent-color: rgb(220, 93, 208);
+}
+
+#cardCounter {
+  font-size: 14px;
+  color: #bbb;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 25px;
+  }
+
+  .carousel {
+    width: 240px;
+    height: 210px;
+  }
+
+  .carousel-container {
+    height: 290px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card h1 {
+    font-size: 23px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .nav-btn {
+    padding: 10px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .nav-btn {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="page-title">all the things i found attractive about you</h1>
+
+<div class="carousel-container">
+  <div class="carousel" id="carousel">
+
+    <div class="card">
+      <h1>Card 1</h1>
+      <p>This is the first card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 2</h1>
+      <p>This is the second card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 3</h1>
+      <p>This is the third card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 4</h1>
+      <p>This is the fourth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 5</h1>
+      <p>This is the fifth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 6</h1>
+      <p>This is the sixth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 7</h1>
+      <p>This is the seventh card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 8</h1>
+      <p>This is the eighth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 9</h1>
+      <p>This is the ninth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 10</h1>
+      <p>This is the tenth card.</p>
+    </div>
+   
+    <div class="card">
+      <h1>Card 11</h1>
+      <p>This is the eleventh card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 12</h1>
+      <p>This is the twelfth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 13</h1>
+      <p>This is the thirteenth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 14</h1>
+      <p>This is the fourteenth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 15</h1>
+      <p>This is the fifteenth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 16</h1>
+      <p>This is the sixteenth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 17</h1>
+      <p>This is the seventeenth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 18</h1>
+      <p>This is the eighteenth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 19</h1>
+      <p>This is the nineteenth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 20</h1>
+      <p>This is the twentieth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 21</h1>
+      <p>This is the twenty-first card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 22</h1>
+      <p>This is the twenty-second card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 23</h1>
+      <p>This is the twenty-third card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 24</h1>
+      <p>This is the twenty-fourth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 25</h1>
+      <p>This is the twenty-fifth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 26</h1>
+      <p>This is the twenty-sixth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 27</h1>
+      <p>This is the twenty-seventh card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 28</h1>
+      <p>This is the twenty-eighth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 29</h1>
+      <p>This is the twenty-ninth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 30</h1>
+      <p>This is the thirtieth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 31</h1>
+      <p>This is the thirty-first card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 32</h1>
+      <p>This is the thirty-second card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 33</h1>
+      <p>This is the thirty-third card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 34</h1>
+      <p>This is the thirty-fourth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 35</h1>
+      <p>This is the thirty-fifth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 36</h1>
+      <p>This is the thirty-sixth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 37</h1>
+      <p>This is the thirty-seventh card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 38</h1>
+      <p>This is the thirty-eighth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 39</h1>
+      <p>This is the thirty-ninth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 40</h1>
+      <p>This is the fortieth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 41</h1>
+      <p>This is the forty-first card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 42</h1>
+      <p>This is the forty-second card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 43</h1>
+      <p>This is the forty-third card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 44</h1>
+      <p>This is the forty-fourth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 45</h1>
+      <p>This is the forty-fifth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 46</h1>
+      <p>This is the forty-sixth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 47</h1>
+      <p>This is the forty-seventh card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 48</h1>
+      <p>This is the forty-eighth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 49</h1>
+      <p>This is the forty-ninth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 50</h1>
+      <p>This is the fiftieth card.</p>
+    </div>
+
+    <div class="card">
+      <h1>Card 51</h1>
+      <p>This is the fifty-first card.</p>
+    </div>
+  
+  </div>
+</div>
+
+<div class="navigation">
+  <button class="nav-btn" id="prevBtn" type="button">
+    ← Previous
+  </button>
+
+  <button class="nav-btn" id="nextBtn" type="button">
+    Next →
+  </button>
+</div>
+
+<div class="slider-container">
+  <input
+    type="range"
+    id="carouselSlider"
+    min="0"
+    max="50"
+    value="0"
+    step="1"
+    aria-label="Choose card"
+  >
+
+  <div id="cardCounter" aria-live="polite">Card 1 of 51</div>
+</div>
+
+<script>
+const carousel = document.getElementById("carousel");
+const cards = Array.from(carousel.querySelectorAll(".card"));
+const slider = document.getElementById("carouselSlider");
+const counter = document.getElementById("cardCounter");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let center = 0;
+
+const visibleRange = 3;
+const cardSpacing = 120;
+
+if (cards.length === 0) {
+  throw new Error("Add at least one .card inside the carousel.");
+}
+
+/* Configure slider for however many cards exist */
+slider.max = cards.length - 1;
+slider.value = center;
+
+function updateCarousel() {
+  cards.forEach((card, i) => {
+    const offset = i - center;
+    const distance = Math.abs(offset);
+    const isFront = offset === 0;
+    const isVisible = distance <= visibleRange;
+
+    card.classList.toggle("active", isFront);
+
+    card.style.visibility = isVisible ? "visible" : "hidden";
+    card.style.opacity = isVisible
+      ? String(1 - distance * 0.12)
+      : "0";
+
+    card.style.pointerEvents = isFront ? "auto" : "none";
+
+    card.style.transform = `
+      translateX(${offset * cardSpacing}px)
+      translateZ(${isFront ? 80 : -distance * 35}px)
+      rotateY(${offset * -8}deg)
+      scale(${1 - distance * 0.10})
+    `;
+
+    card.style.zIndex = 100 - distance;
+
+    /* Brightness follows the current front card */
+    card.style.filter = `brightness(${Math.max(
+      0.35,
+      1 - distance * 0.20
+    )})`;
+
+    card.style.borderColor = isFront ? "#ffffff" : "#555555";
+  });
+
+  slider.value = center;
+  counter.textContent = `Card ${center + 1} of ${cards.length}`;
+}
+
+/* Move forward by exactly one card */
+function next() {
+  center = (center + 1) % cards.length;
+  updateCarousel();
+}
+
+/* Move backward by exactly one card */
+function prev() {
+  center = (center - 1 + cards.length) % cards.length;
+  updateCarousel();
+}
+
+/* Navigation buttons */
+nextBtn.addEventListener("click", next);
+prevBtn.addEventListener("click", prev);
+
+/* Bottom slider */
+slider.addEventListener("input", () => {
+  center = Number(slider.value);
+  updateCarousel();
+});
+
+/* Keyboard navigation */
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
+    return;
+  }
+
+  /* Ignore held-key repeats to prevent skipping */
+  if (event.repeat) {
+    event.preventDefault();
+    return;
+  }
+
+  /* Keep arrow keys from scrolling the page */
+  event.preventDefault();
+
+  if (event.key === "ArrowRight") {
+    next();
+  } else {
+    prev();
+  }
+});
+
+updateCarousel();
+</script>
+
+</body>
+</html>
